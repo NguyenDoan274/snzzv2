@@ -1,3 +1,4 @@
+/* ── Letter card scrolling (all sizes) ── */
 .letter-card .letter-content {
   height: 100%;
   overflow: hidden;
@@ -17,6 +18,7 @@
   flex-shrink: 0;
 }
 
+/* ── Desktop (>650px) ── */
 @media (min-width: 651px) {
   .letter-scene .letter-card.is-open {
     display: flex;
@@ -50,20 +52,37 @@
   }
 }
 
+/* ── Mobile (<=650px) ── */
 @media (max-width: 650px) {
   section.letter-scene {
     align-items: flex-end;
-    padding: 150px 12px max(12px, env(safe-area-inset-bottom));
+    padding: 120px 10px max(10px, env(safe-area-inset-bottom));
   }
 
   .letter-scene .birthday-heading {
-    top: 2.2vh;
+    top: 1.8vh;
+  }
+
+  .letter-scene .birthday-heading p {
+    font-size: clamp(13px, 3.5vw, 18px);
+    letter-spacing: 0.2em;
+  }
+
+  .letter-scene .birthday-heading h1 {
+    font-size: clamp(32px, 9vw, 48px);
+  }
+
+  .letter-scene .birthday-heading > div {
+    font-size: 8px;
+    letter-spacing: 0.3em;
   }
 
   .letter-scene .letter-card {
-    height: calc(100dvh - 166px);
+    width: calc(100vw - 20px);
+    height: calc(100dvh - 130px);
     min-height: 0;
     max-height: none;
+    border-radius: 3px;
   }
 
   .letter-scene .letter-card.is-open {
@@ -71,23 +90,73 @@
     flex-direction: column;
   }
 
+  /* Cover (envelope closed) */
+  .letter-card .letter-cover {
+    min-height: 0;
+    height: 100%;
+    padding: 32px 24px 24px;
+    justify-content: center;
+  }
+
+  .letter-cover .fine-line {
+    width: 35px;
+    margin-bottom: 20px;
+  }
+
+  .letter-cover .eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.28em;
+  }
+
+  .letter-cover h2 {
+    font-size: clamp(21px, 5.5vw, 30px);
+    margin: 5px 0 16px;
+  }
+
+  .letter-cover .heart-seal {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 18px;
+  }
+
+  .letter-cover button {
+    width: min(240px, 100%);
+    min-height: 48px;
+    font-size: 9px;
+  }
+
+  /* Content (envelope open) */
   .letter-card .letter-content {
     width: 100%;
     height: 100%;
     min-height: 0;
-    padding: 24px 20px 16px;
+    padding: 20px 16px 14px;
   }
 
   .letter-content .letter-scroll {
     min-height: 0;
-    padding: 4px 10px 22px 2px;
+    padding: 4px 8px 16px 2px;
+  }
+
+  .letter-content .letter-scroll p {
+    font-size: clamp(14px, 3.8vw, 16px);
+    line-height: 1.52;
+    margin: 0 0 10px;
+  }
+
+  .letter-content .letter-scroll p:first-child {
+    font-size: clamp(17px, 4.5vw, 22px);
   }
 
   .letter-card .letter-actions {
     flex-direction: column;
     gap: 8px;
-    padding-top: 12px;
-    background: linear-gradient(180deg, rgba(16, 14, 31, 0.7), rgba(16, 14, 31, 0.96));
+    padding-top: 10px;
+    background: linear-gradient(
+      180deg,
+      rgba(16, 14, 31, 0.7),
+      rgba(16, 14, 31, 0.96)
+    );
   }
 
   .letter-actions .text-button {
@@ -97,44 +166,68 @@
 
   .letter-actions .continue-button {
     width: 100%;
-    min-height: 50px;
+    min-height: 46px;
     flex: none;
+    font-size: 9px;
   }
 }
 
-@media (max-width: 650px) and (max-height: 720px) {
+/* ── Very short mobile screens ── */
+@media (max-width: 650px) and (max-height: 680px) {
   section.letter-scene {
-    align-items: flex-end;
-    padding: 118px 10px max(8px, env(safe-area-inset-bottom));
+    padding: 100px 8px max(6px, env(safe-area-inset-bottom));
   }
 
   .letter-scene .birthday-heading {
-    top: 1.5vh;
+    top: 1vh;
   }
 
   .letter-scene .birthday-heading p {
-    font-size: 14px;
+    font-size: 12px;
   }
 
   .letter-scene .birthday-heading h1 {
-    font-size: 38px;
+    font-size: clamp(28px, 8vw, 38px);
+  }
+
+  .letter-scene .birthday-heading > div {
+    font-size: 7px;
   }
 
   .letter-scene .letter-card {
-    height: calc(100dvh - 128px);
-    min-height: 0;
-    max-height: none;
+    height: calc(100dvh - 108px);
+  }
+
+  .letter-card .letter-cover {
+    padding: 24px 20px 20px;
+  }
+
+  .letter-cover .fine-line {
+    margin-bottom: 14px;
+  }
+
+  .letter-cover h2 {
+    font-size: clamp(19px, 5vw, 26px);
+    margin: 4px 0 12px;
+  }
+
+  .letter-cover .heart-seal {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 14px;
+  }
+
+  .letter-cover button {
+    min-height: 44px;
   }
 
   .letter-card .letter-content {
-    height: 100%;
-    min-height: 0;
-    padding: 18px 17px 12px;
+    padding: 16px 14px 10px;
   }
 
   .letter-content .letter-scroll p {
-    font-size: 14px;
-    line-height: 1.46;
+    font-size: 13px;
+    line-height: 1.44;
   }
 
   .letter-card .letter-actions {
@@ -143,6 +236,26 @@
   }
 
   .letter-actions .continue-button {
-    min-height: 45px;
+    min-height: 42px;
+  }
+}
+
+/* ── Very narrow phones (<=360px, e.g. iPhone SE, Galaxy S series) ── */
+@media (max-width: 360px) {
+  section.letter-scene {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  .letter-scene .letter-card {
+    width: calc(100vw - 12px);
+  }
+
+  .letter-card .letter-content {
+    padding: 16px 12px 10px;
+  }
+
+  .letter-cover h2 {
+    font-size: clamp(18px, 5vw, 24px);
   }
 }

@@ -1,9 +1,886 @@
 @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Parisienne&family=Montserrat:wght@300;400;500&display=swap");
 @import "./mobile-letter.css";
-:root{color-scheme:dark;--gold:#e9cb91;--champagne:#fff2d4;--rose:#ff9dbb;--ink:#070815}*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;background:#010104}body{overflow:hidden;color:#f8f1e8;font-family:"Montserrat",sans-serif}button,input{font:inherit}button{color:inherit}.experience,.scene-shell,.fireworks-scene,.black-transition{position:fixed;inset:0;width:100%;height:100%;min-height:100dvh}.experience{overflow:hidden;background:#010104;isolation:isolate}.ambient-noise{pointer-events:none;position:fixed;inset:0;z-index:50;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.72'/%3E%3C/svg%3E")}.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.gate{display:grid;place-items:center;overflow:hidden;padding:24px;background:radial-gradient(circle at 50% 42%,rgba(60,41,91,.34),transparent 35%),linear-gradient(145deg,#050812,#0b0b21 54%,#160c25)}.gate::before,.letter-scene::before{content:"";position:absolute;width:42vw;aspect-ratio:1;border:1px solid rgba(235,207,159,.08);border-radius:50%;box-shadow:0 0 90px rgba(153,105,190,.07),inset 0 0 90px rgba(153,105,190,.04)}.starfield,.letter-sky{position:absolute;inset:0;overflow:hidden}.starfield i,.letter-sky i{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:2px;height:2px;border-radius:50%;background:#fff4d6;opacity:.48;animation:drift calc(7s + var(--i)*.15s) ease-in-out infinite alternate;box-shadow:0 0 5px currentColor}.secret-card{position:relative;z-index:2;width:min(440px,calc(100vw - 36px));min-height:510px;padding:62px 48px 42px;text-align:center;border:1px solid rgba(255,239,211,.18);border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));box-shadow:0 35px 90px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(18px);transition:box-shadow 1s,transform 1s}.secret-card::before{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.035);border-radius:20px;pointer-events:none}.secret-card.has-error{box-shadow:0 30px 90px rgba(0,0,0,.45),0 0 30px rgba(255,76,105,.08)}.is-opening .secret-card{box-shadow:0 0 110px rgba(239,206,145,.25),inset 0 0 55px rgba(255,255,255,.05);transform:scale(1.025)}.is-opening::after{content:"";position:absolute;width:10px;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 180px 90px rgba(221,178,255,.2);animation:radiate 1.8s ease-out forwards}.sigil{width:54px;height:54px;margin:0 auto 32px;display:grid;place-items:center;border:1px solid rgba(233,203,145,.38);border-radius:50%;color:var(--gold);font-size:18px;box-shadow:0 0 24px rgba(233,203,145,.09)}.eyebrow{margin:0 0 13px;text-transform:uppercase;letter-spacing:.34em;font-size:10px;color:var(--gold)}.secret-card h1{margin:0 0 36px;font:500 clamp(27px,4vw,34px)/1.25 "Cormorant Garamond",serif;letter-spacing:.02em}.secret-card form{display:grid;gap:15px}.pin-grid{display:flex;justify-content:center;gap:8px;margin-bottom:10px}.pin-cell{flex:0 1 38px;aspect-ratio:4/5;min-width:0;padding:0;color:var(--champagne);text-align:center;font-size:clamp(16px,4vw,20px);font-weight:500;letter-spacing:0;text-indent:0;border:1px solid rgba(255,255,255,.16);border-radius:10px;outline:none;background:rgba(3,4,14,.32);transition:border-color .25s,box-shadow .25s,transform .2s;caret-color:var(--gold)}.pin-cell:focus{border-color:rgba(233,203,145,.55);box-shadow:0 0 0 3px rgba(233,203,145,.06),0 0 18px rgba(233,203,145,.08);transform:translateY(-2px)}.secret-card.has-error .pin-cell{border-color:rgba(255,88,116,.65);box-shadow:0 0 20px rgba(255,58,91,.13)}.secret-card form button,.letter-cover button,.continue-button{min-height:54px;border:1px solid rgba(236,208,157,.48);border-radius:14px;cursor:pointer;letter-spacing:.16em;text-transform:uppercase;font-size:10px;background:linear-gradient(120deg,rgba(236,208,157,.18),rgba(183,117,169,.11));box-shadow:inset 0 1px rgba(255,255,255,.1);transition:transform .25s,box-shadow .25s,background .25s}.secret-card form button:hover,.letter-cover button:hover,.continue-button:hover{transform:translateY(-2px) scale(1.01);box-shadow:0 8px 25px rgba(235,194,136,.12),inset 0 1px rgba(255,255,255,.12)}.secret-card form button:disabled{cursor:not-allowed;opacity:.35;transform:none}.secret-card button span{color:var(--gold);margin-left:10px}.form-note{min-height:17px;margin:16px 0 0;font-size:10px;letter-spacing:.08em;color:rgba(255,255,255,.38)}.error-note{color:#ff9aa9}.welcome-copy{padding-top:40px}.welcome-copy p{font:400 22px "Cormorant Garamond";color:var(--gold);margin:0}.welcome-copy h2{font:400 48px "Parisienne",cursive;margin:12px 0;color:var(--champagne);text-shadow:0 0 25px rgba(255,221,176,.24)}
 
-.letter-scene{display:flex;align-items:center;justify-content:center;padding:150px 20px 28px;overflow:hidden;background:radial-gradient(circle at 50% 30%,rgba(108,57,117,.2),transparent 34%),radial-gradient(circle at 72% 67%,rgba(157,68,111,.12),transparent 28%),linear-gradient(145deg,#080916,#111027 50%,#170d23)}.letter-scene::before{width:58vw;top:-38vw}.letter-sky i:nth-child(7n){width:4px;height:4px;color:#f3b0c1;filter:blur(.4px)}.birthday-heading{position:absolute;z-index:2;top:4.5vh;text-align:center}.birthday-heading p{margin:0;color:var(--gold);font:400 clamp(18px,2.3vw,25px) "Cormorant Garamond",serif;letter-spacing:.26em;text-transform:uppercase}.birthday-heading h1{margin:3px 0 -1px;font:400 clamp(41px,6vw,70px) "Parisienne",cursive;color:#fff5e9;text-shadow:0 0 32px rgba(255,204,218,.2)}.birthday-heading h1 span{font:400 31px serif;color:#f6a9bd}.birthday-heading>div{font-size:9px;letter-spacing:.45em;color:rgba(255,245,226,.56)}.letter-card{position:relative;z-index:3;width:min(610px,calc(100vw - 32px));min-height:390px;max-height:67vh;border:1px solid rgba(255,241,218,.2);border-radius:4px;background:linear-gradient(145deg,rgba(39,29,48,.78),rgba(14,14,29,.86));box-shadow:0 35px 95px rgba(0,0,0,.46),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(15px);overflow:hidden}.letter-card::before,.letter-card::after{content:"";position:absolute;pointer-events:none}.letter-card::before{inset:10px;border:1px solid rgba(232,204,159,.08)}.letter-card::after{width:240px;height:240px;border-radius:50%;right:-130px;top:-130px;border:1px solid rgba(235,203,151,.09)}.letter-cover{min-height:390px;padding:54px 40px 40px;display:flex;flex-direction:column;align-items:center;text-align:center}.fine-line{width:45px;height:1px;background:var(--gold);opacity:.5;margin-bottom:36px}.letter-cover h2{font:400 clamp(27px,4vw,37px)/1.16 "Cormorant Garamond",serif;margin:7px 0 23px}.heart-seal{width:48px;height:48px;display:grid;place-items:center;margin-bottom:24px;border:1px solid rgba(255,188,206,.32);border-radius:50%;color:#f2a6bb}.letter-cover button{width:min(270px,100%)}.letter-content{min-height:390px;padding:35px 42px 28px;display:flex;flex-direction:column}.letter-scroll{position:relative;overflow:auto;padding:5px 14px 12px 3px;scrollbar-width:thin;scrollbar-color:rgba(233,203,145,.3) transparent}.letter-scroll p{margin:0 0 13px;font:400 16px/1.6 "Cormorant Garamond",serif;color:rgba(255,248,238,.86)}.letter-scroll p:first-child{font-size:22px;color:var(--champagne)}.letter-actions{display:flex;gap:15px;align-items:center;margin-top:auto;padding-top:13px;border-top:1px solid rgba(255,255,255,.07)}.text-button{border:0;background:none;color:rgba(255,255,255,.46);font-size:9px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;white-space:nowrap}.continue-button{flex:1;padding:0 18px}.continue-button span{color:var(--gold)}
-.black-transition{z-index:40;display:grid;place-items:center;background:#000}.black-transition span{width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 15px 5px rgba(255,211,151,.42)}.fireworks-scene{z-index:10;background:#010104;cursor:crosshair}.webgl-stage,.webgl-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.show-hint{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:rgb(255, 255, 255);white-space:nowrap;animation:hintFade 8s forwards}.audio-toggle{position:absolute;right:23px;top:23px;width:43px;height:43px;border:1px solid rgba(255,255,255,.16);border-radius:50%;background:rgba(2,2,8,.46);display:flex;align-items:center;justify-content:center;gap:2px;cursor:pointer;backdrop-filter:blur(5px)}.audio-toggle span{color:var(--gold);font-size:15px}.audio-toggle i{width:2px;height:10px;background:var(--gold);animation:eq .8s ease-in-out infinite alternate;opacity:.7}.show-caption{position:absolute;left:50%;bottom:8%;transform:translate(-50%,15px);opacity:0;transition:opacity 2s,transform 2s;pointer-events:none;width:90%;text-align:center}.show-caption.is-visible{opacity:.75;transform:translate(-50%,0)}.show-caption span{font:400 clamp(14px,2vw,20px) "Cormorant Garamond",serif;letter-spacing:.12em;color:#fff2dc}.easter-toast{position:absolute;left:50%;bottom:14%;transform:translateX(-50%);padding:13px 22px;border:1px solid rgba(255,194,209,.28);background:rgba(8,5,14,.7);font:400 17px "Cormorant Garamond",serif;color:#ffd4df;white-space:nowrap}
-@keyframes drift{to{transform:translate3d(12px,-18px,0);opacity:.75}}@keyframes radiate{0%{transform:scale(.1);opacity:0}25%{opacity:1}100%{transform:scale(80);opacity:0}}@keyframes eq{to{height:4px}}@keyframes hintFade{0%,60%{opacity:1}100%{opacity:0}}@media(max-width:650px){.secret-card{padding:48px 28px 32px;min-height:475px}.pin-grid{gap:5px}.pin-cell{border-radius:8px}.letter-scene{padding-top:135px}.birthday-heading{top:4vh}.letter-card{max-height:70vh}.letter-content{padding:29px 24px 23px}.letter-scroll p{font-size:15px;line-height:1.52}.letter-actions{flex-direction:column}.text-button{order:2}.continue-button{width:100%;flex:none}.show-hint{bottom:18px;font-size:7px;letter-spacing:.15em}.audio-toggle{right:15px;top:15px}.easter-toast{font-size:15px;bottom:17%}}@media(max-height:720px){.letter-scene{padding-top:130px}.birthday-heading{top:2.5vh}.birthday-heading h1{font-size:42px}.letter-card{max-height:68vh;min-height:350px}.letter-cover{min-height:350px;padding-top:42px}.letter-content{min-height:350px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}.secret-card,.letter-card{backdrop-filter:none}}
+/* ══════════════════════════════════════════
+   Design tokens
+   ══════════════════════════════════════════ */
+:root {
+  color-scheme: dark;
+  --gold: #e9cb91;
+  --champagne: #fff2d4;
+  --rose: #ff9dbb;
+  --ink: #070815;
+}
 
+/* ══════════════════════════════════════════
+   Reset & base
+   ══════════════════════════════════════════ */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+  background: #010104;
+}
+
+body {
+  overflow: hidden;
+  color: #f8f1e8;
+  font-family: "Montserrat", sans-serif;
+  /* prevent iOS rubber-band overscroll on the body */
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+/* ══════════════════════════════════════════
+   Shared layout shells
+   ══════════════════════════════════════════ */
+.experience,
+.scene-shell,
+.fireworks-scene,
+.black-transition {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+}
+
+.experience {
+  overflow: hidden;
+  background: #010104;
+  isolation: isolate;
+}
+
+.ambient-noise {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.72'/%3E%3C/svg%3E");
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ══════════════════════════════════════════
+   Scene 1 — Password Gate
+   ══════════════════════════════════════════ */
+.gate {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(60, 41, 91, 0.34), transparent 35%),
+    linear-gradient(145deg, #050812, #0b0b21 54%, #160c25);
+}
+
+.gate::before,
+.letter-scene::before {
+  content: "";
+  position: absolute;
+  width: 42vw;
+  aspect-ratio: 1;
+  border: 1px solid rgba(235, 207, 159, 0.08);
+  border-radius: 50%;
+  box-shadow:
+    0 0 90px rgba(153, 105, 190, 0.07),
+    inset 0 0 90px rgba(153, 105, 190, 0.04);
+}
+
+.starfield,
+.letter-sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.starfield i,
+.letter-sky i {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff4d6;
+  opacity: 0.48;
+  animation: drift calc(7s + var(--i) * 0.15s) ease-in-out infinite alternate;
+  box-shadow: 0 0 5px currentColor;
+}
+
+/* Card */
+.secret-card {
+  position: relative;
+  z-index: 2;
+  width: min(440px, calc(100vw - 36px));
+  min-height: 510px;
+  padding: 62px 48px 42px;
+  text-align: center;
+  border: 1px solid rgba(255, 239, 211, 0.18);
+  border-radius: 28px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.09),
+    rgba(255, 255, 255, 0.025)
+  );
+  box-shadow:
+    0 35px 90px rgba(0, 0, 0, 0.4),
+    inset 0 1px rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  transition: box-shadow 1s, transform 1s;
+}
+
+.secret-card::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.035);
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+.secret-card.has-error {
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.45), 0 0 30px rgba(255, 76, 105, 0.08);
+}
+
+.is-opening .secret-card {
+  box-shadow:
+    0 0 110px rgba(239, 206, 145, 0.25),
+    inset 0 0 55px rgba(255, 255, 255, 0.05);
+  transform: scale(1.025);
+}
+
+.is-opening::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 180px 90px rgba(221, 178, 255, 0.2);
+  animation: radiate 1.8s ease-out forwards;
+}
+
+/* Sigil icon */
+.sigil {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(233, 203, 145, 0.38);
+  border-radius: 50%;
+  color: var(--gold);
+  font-size: 18px;
+  box-shadow: 0 0 24px rgba(233, 203, 145, 0.09);
+}
+
+/* Eyebrow label */
+.eyebrow {
+  margin: 0 0 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.34em;
+  font-size: 10px;
+  color: var(--gold);
+}
+
+/* Heading */
+.secret-card h1 {
+  margin: 0 0 36px;
+  font: 500 clamp(24px, 4vw, 34px) / 1.25 "Cormorant Garamond", serif;
+  letter-spacing: 0.02em;
+}
+
+/* Form */
+.secret-card form {
+  display: grid;
+  gap: 15px;
+}
+
+/* PIN grid */
+.pin-grid {
+  display: flex;
+  justify-content: center;
+  gap: clamp(4px, 1.2vw, 8px);
+  margin-bottom: 10px;
+}
+
+.pin-cell {
+  flex: 0 1 clamp(32px, 9vw, 38px);
+  aspect-ratio: 4 / 5;
+  min-width: 0;
+  padding: 0;
+  color: var(--champagne);
+  text-align: center;
+  font-size: clamp(14px, 4vw, 20px);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-indent: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: clamp(7px, 2vw, 10px);
+  outline: none;
+  background: rgba(3, 4, 14, 0.32);
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.2s;
+  caret-color: var(--gold);
+}
+
+.pin-cell:focus {
+  border-color: rgba(233, 203, 145, 0.55);
+  box-shadow:
+    0 0 0 3px rgba(233, 203, 145, 0.06),
+    0 0 18px rgba(233, 203, 145, 0.08);
+  transform: translateY(-2px);
+}
+
+.secret-card.has-error .pin-cell {
+  border-color: rgba(255, 88, 116, 0.65);
+  box-shadow: 0 0 20px rgba(255, 58, 91, 0.13);
+}
+
+/* Shared button style */
+.secret-card form button,
+.letter-cover button,
+.continue-button {
+  min-height: 54px;
+  border: 1px solid rgba(236, 208, 157, 0.48);
+  border-radius: 14px;
+  cursor: pointer;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 10px;
+  background: linear-gradient(
+    120deg,
+    rgba(236, 208, 157, 0.18),
+    rgba(183, 117, 169, 0.11)
+  );
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.1);
+  transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+}
+
+.secret-card form button:hover,
+.letter-cover button:hover,
+.continue-button:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow:
+    0 8px 25px rgba(235, 194, 136, 0.12),
+    inset 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.secret-card form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+  transform: none;
+}
+
+.secret-card button span {
+  color: var(--gold);
+  margin-left: 10px;
+}
+
+/* Form note */
+.form-note {
+  min-height: 17px;
+  margin: 16px 0 0;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.38);
+}
+
+.error-note {
+  color: #ff9aa9;
+}
+
+/* Welcome copy */
+.welcome-copy {
+  padding-top: 40px;
+}
+
+.welcome-copy p {
+  font: 400 22px "Cormorant Garamond";
+  color: var(--gold);
+  margin: 0;
+}
+
+.welcome-copy h2 {
+  font: 400 48px "Parisienne", cursive;
+  margin: 12px 0;
+  color: var(--champagne);
+  text-shadow: 0 0 25px rgba(255, 221, 176, 0.24);
+}
+
+/* ══════════════════════════════════════════
+   Scene 2 — Letter
+   ══════════════════════════════════════════ */
+.letter-scene {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 150px 20px 28px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(108, 57, 117, 0.2), transparent 34%),
+    radial-gradient(circle at 72% 67%, rgba(157, 68, 111, 0.12), transparent 28%),
+    linear-gradient(145deg, #080916, #111027 50%, #170d23);
+}
+
+.letter-scene::before {
+  width: 58vw;
+  top: -38vw;
+}
+
+.letter-sky i:nth-child(7n) {
+  width: 4px;
+  height: 4px;
+  color: #f3b0c1;
+  filter: blur(0.4px);
+}
+
+/* Birthday heading */
+.birthday-heading {
+  position: absolute;
+  z-index: 2;
+  top: 4.5vh;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  width: max-content;
+  max-width: 90vw;
+}
+
+.birthday-heading p {
+  margin: 0;
+  color: var(--gold);
+  font: 400 clamp(16px, 2.3vw, 25px) "Cormorant Garamond", serif;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+.birthday-heading h1 {
+  margin: 3px 0 -1px;
+  font: 400 clamp(36px, 6vw, 70px) "Parisienne", cursive;
+  color: #fff5e9;
+  text-shadow: 0 0 32px rgba(255, 204, 218, 0.2);
+  white-space: nowrap;
+}
+
+.birthday-heading h1 span {
+  font: 400 31px serif;
+  color: #f6a9bd;
+}
+
+.birthday-heading > div {
+  font-size: 9px;
+  letter-spacing: 0.45em;
+  color: rgba(255, 245, 226, 0.56);
+}
+
+/* Letter card */
+.letter-card {
+  position: relative;
+  z-index: 3;
+  width: min(610px, calc(100vw - 32px));
+  min-height: 390px;
+  max-height: 67vh;
+  border: 1px solid rgba(255, 241, 218, 0.2);
+  border-radius: 4px;
+  background: linear-gradient(
+    145deg,
+    rgba(39, 29, 48, 0.78),
+    rgba(14, 14, 29, 0.86)
+  );
+  box-shadow:
+    0 35px 95px rgba(0, 0, 0, 0.46),
+    inset 0 1px rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  overflow: hidden;
+}
+
+.letter-card::before,
+.letter-card::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.letter-card::before {
+  inset: 10px;
+  border: 1px solid rgba(232, 204, 159, 0.08);
+}
+
+.letter-card::after {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  right: -130px;
+  top: -130px;
+  border: 1px solid rgba(235, 203, 151, 0.09);
+}
+
+/* Letter cover (closed state) */
+.letter-cover {
+  min-height: 390px;
+  padding: 54px 40px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.fine-line {
+  width: 45px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.5;
+  margin-bottom: 36px;
+}
+
+.letter-cover h2 {
+  font: 400 clamp(24px, 4vw, 37px) / 1.16 "Cormorant Garamond", serif;
+  margin: 7px 0 23px;
+}
+
+.heart-seal {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 24px;
+  border: 1px solid rgba(255, 188, 206, 0.32);
+  border-radius: 50%;
+  color: #f2a6bb;
+}
+
+.letter-cover button {
+  width: min(270px, 100%);
+}
+
+/* Letter content (open state) */
+.letter-content {
+  min-height: 390px;
+  padding: 35px 42px 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.letter-scroll {
+  position: relative;
+  overflow: auto;
+  padding: 5px 14px 12px 3px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(233, 203, 145, 0.3) transparent;
+}
+
+.letter-scroll p {
+  margin: 0 0 13px;
+  font: 400 16px / 1.6 "Cormorant Garamond", serif;
+  color: rgba(255, 248, 238, 0.86);
+}
+
+.letter-scroll p:first-child {
+  font-size: 22px;
+  color: var(--champagne);
+}
+
+.letter-actions {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 13px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.text-button {
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.46);
+  font-size: 9px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.continue-button {
+  flex: 1;
+  padding: 0 18px;
+}
+
+.continue-button span {
+  color: var(--gold);
+}
+
+/* ══════════════════════════════════════════
+   Scene 3 — Transition & Fireworks
+   ══════════════════════════════════════════ */
+.black-transition {
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  background: #000;
+}
+
+.black-transition span {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 15px 5px rgba(255, 211, 151, 0.42);
+}
+
+.fireworks-scene {
+  z-index: 10;
+  background: #010104;
+  cursor: crosshair;
+}
+
+.webgl-stage,
+.webgl-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.show-hint {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 8px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgb(255, 255, 255);
+  white-space: nowrap;
+  animation: hintFade 8s forwards;
+}
+
+.audio-toggle {
+  position: absolute;
+  right: 23px;
+  top: 23px;
+  width: 43px;
+  height: 43px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  background: rgba(2, 2, 8, 0.46);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  backdrop-filter: blur(5px);
+  /* Ensure it's above WebGL */
+  z-index: 20;
+}
+
+.audio-toggle span {
+  color: var(--gold);
+  font-size: 15px;
+}
+
+.audio-toggle i {
+  width: 2px;
+  height: 10px;
+  background: var(--gold);
+  animation: eq 0.8s ease-in-out infinite alternate;
+  opacity: 0.7;
+}
+
+.show-caption {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  transform: translate(-50%, 15px);
+  opacity: 0;
+  transition: opacity 2s, transform 2s;
+  pointer-events: none;
+  width: 90%;
+  text-align: center;
+}
+
+.show-caption.is-visible {
+  opacity: 0.75;
+  transform: translate(-50%, 0);
+}
+
+.show-caption span {
+  font: 400 clamp(14px, 2vw, 20px) "Cormorant Garamond", serif;
+  letter-spacing: 0.12em;
+  color: #fff2dc;
+}
+
+.easter-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  transform: translateX(-50%);
+  padding: 13px 22px;
+  border: 1px solid rgba(255, 194, 209, 0.28);
+  background: rgba(8, 5, 14, 0.7);
+  font: 400 17px "Cormorant Garamond", serif;
+  color: #ffd4df;
+  white-space: nowrap;
+  z-index: 20;
+}
+
+/* ══════════════════════════════════════════
+   Keyframes
+   ══════════════════════════════════════════ */
+@keyframes drift {
+  to {
+    transform: translate3d(12px, -18px, 0);
+    opacity: 0.75;
+  }
+}
+
+@keyframes radiate {
+  0% {
+    transform: scale(0.1);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(80);
+    opacity: 0;
+  }
+}
+
+@keyframes eq {
+  to {
+    height: 4px;
+  }
+}
+
+@keyframes hintFade {
+  0%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ══════════════════════════════════════════
+   Responsive — Mobile (≤650px)
+   ══════════════════════════════════════════ */
+@media (max-width: 650px) {
+  /* Gate */
+  .gate {
+    padding: 16px;
+  }
+
+  .secret-card {
+    width: min(440px, calc(100vw - 24px));
+    padding: 40px 22px 28px;
+    min-height: auto;
+    border-radius: 22px;
+  }
+
+  .secret-card::before {
+    inset: 8px;
+    border-radius: 16px;
+  }
+
+  .sigil {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 22px;
+    font-size: 16px;
+  }
+
+  .secret-card h1 {
+    font-size: clamp(22px, 5.5vw, 30px);
+    margin-bottom: 24px;
+  }
+
+  .pin-grid {
+    gap: clamp(3px, 1vw, 6px);
+    margin-bottom: 8px;
+  }
+
+  .pin-cell {
+    flex: 0 1 clamp(30px, 10vw, 36px);
+    border-radius: 8px;
+    font-size: clamp(14px, 4vw, 18px);
+  }
+
+  .secret-card form button {
+    min-height: 48px;
+    border-radius: 12px;
+  }
+
+  .welcome-copy {
+    padding-top: 28px;
+  }
+
+  .welcome-copy p {
+    font-size: 18px;
+  }
+
+  .welcome-copy h2 {
+    font-size: clamp(36px, 10vw, 48px);
+  }
+
+  /* Fireworks */
+  .show-hint {
+    bottom: max(18px, env(safe-area-inset-bottom, 18px));
+    font-size: 7px;
+    letter-spacing: 0.15em;
+  }
+
+  .audio-toggle {
+    right: 14px;
+    top: max(14px, env(safe-area-inset-top, 14px));
+    width: 40px;
+    height: 40px;
+  }
+
+  .show-caption {
+    bottom: 12%;
+  }
+
+  .show-caption span {
+    font-size: clamp(13px, 3.5vw, 18px);
+  }
+
+  .easter-toast {
+    font-size: 15px;
+    bottom: 17%;
+    padding: 10px 18px;
+    max-width: 90vw;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* ── Very narrow phones (≤360px) ── */
+@media (max-width: 360px) {
+  .gate {
+    padding: 12px;
+  }
+
+  .secret-card {
+    width: calc(100vw - 16px);
+    padding: 32px 16px 24px;
+  }
+
+  .sigil {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 18px;
+  }
+
+  .secret-card h1 {
+    font-size: clamp(20px, 5.5vw, 26px);
+    margin-bottom: 20px;
+  }
+
+  .pin-cell {
+    flex: 0 1 clamp(28px, 10.5vw, 34px);
+  }
+
+  .welcome-copy h2 {
+    font-size: clamp(32px, 11vw, 42px);
+  }
+}
+
+/* ── Short mobile screens ── */
+@media (max-width: 650px) and (max-height: 680px) {
+  .secret-card {
+    padding: 30px 20px 22px;
+  }
+
+  .sigil {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 16px;
+  }
+
+  .secret-card h1 {
+    font-size: clamp(20px, 5vw, 26px);
+    margin-bottom: 20px;
+  }
+
+  .form-note {
+    margin-top: 10px;
+  }
+
+  .welcome-copy {
+    padding-top: 20px;
+  }
+}
+
+/* ── Tall narrow (desktop height on mobile) ── */
+@media (max-height: 720px) and (min-width: 651px) {
+  .letter-scene {
+    padding-top: 130px;
+  }
+
+  .birthday-heading {
+    top: 2.5vh;
+  }
+
+  .birthday-heading h1 {
+    font-size: 42px;
+  }
+
+  .letter-card {
+    max-height: 68vh;
+    min-height: 350px;
+  }
+
+  .letter-cover {
+    min-height: 350px;
+    padding-top: 42px;
+  }
+
+  .letter-content {
+    min-height: 350px;
+  }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  .secret-card,
+  .letter-card {
+    backdrop-filter: none;
+  }
+}
